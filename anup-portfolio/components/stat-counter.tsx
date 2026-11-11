@@ -9,6 +9,7 @@ export function StatCounter({
   prefix = "",
   suffix = "",
   label,
+  decimals = 0,
   className,
   valueClassName,
 }: {
@@ -16,6 +17,8 @@ export function StatCounter({
   prefix?: string;
   suffix?: string;
   label: string;
+  /** Fraction digits to show, e.g. 1 for "3.6M+". */
+  decimals?: number;
   className?: string;
   valueClassName?: string;
 }) {
@@ -28,7 +31,7 @@ export function StatCounter({
     const controls = animate(0, value, {
       duration: 1.6,
       ease: "easeOut",
-      onUpdate: (v) => setDisplay(Math.round(v)),
+      onUpdate: (v) => setDisplay(v),
     });
     return () => controls.stop();
   }, [inView, value]);
@@ -42,7 +45,10 @@ export function StatCounter({
         )}
       >
         {prefix}
-        {display.toLocaleString("en-US")}
+        {display.toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        })}
         {suffix}
       </p>
       <p className="mt-1 text-xs text-muted-foreground sm:text-sm">{label}</p>

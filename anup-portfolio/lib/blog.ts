@@ -18,6 +18,11 @@ export interface PostMeta {
   readingTime: string;
   /** Optional "Sources & References" list rendered at the end of the post. */
   sources?: PostSource[];
+  /**
+   * Pin this post as the blog's featured hero. If several are pinned, the
+   * newest wins; if none are, the newest post is featured.
+   */
+  featured?: boolean;
 }
 
 export interface Post {

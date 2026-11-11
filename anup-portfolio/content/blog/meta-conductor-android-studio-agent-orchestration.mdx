@@ -1,0 +1,63 @@
+---
+title: "Meta Buys Conductor, Android Studio Opens to Any Agent: Coding Is Becoming Orchestration"
+slug: "meta-conductor-android-studio-agent-orchestration"
+date: "2026-11-07"
+category: "Tech News"
+excerpt: "In one week, Meta bought a startup that runs many coding agents in parallel, and Android Studio shipped support for bringing your own agent. The bottleneck is moving from writing code to specifying and reviewing it."
+coverImage: "/images/blog/meta-conductor-android-studio-agent-orchestration/cover.jpg"
+readingTime: "5 min read"
+sources:
+  - title: "Axios — Exclusive: Meta acquires AI coding startup Conductor (Nov 4, 2026)"
+    url: "https://axios.com/2026/11/04/meta-acquires-ai-coding-startup-conductor"
+  - title: "SiliconANGLE — Meta acquires AI coding startup Conductor, whose app runs several coding agents at once"
+    url: "https://siliconangle.com/2026/11/04/meta-acquires-ai-coding-startup-conductor-whose-app-runs-several-coding-agents-at-once/"
+  - title: "InfoWorld — Meta acquires Conductor as AI coding shifts toward multi-agent development"
+    url: "https://www.infoworld.com/article/4245065/meta-acquires-conductor-as-ai-coding-shifts-toward-multi-agent-development.html"
+  - title: "Android Developers Blog — Build your way: use any AI agent in Android Studio"
+    url: "https://android-developers.googleblog.com/2026/09/build-your-way-use-any-ai-agent-in-android-studio.html"
+  - title: "Android Headlines — Google lets you bring your own agent as part of Android Studio updates"
+    url: "https://www.androidheadlines.com/2026/10/google-lets-you-bring-your-own-agent-as-part-of-android-studio-updates.html"
+---
+
+Two pieces of news landed close together this autumn, and together they say a lot about where software engineering is going.
+
+On **November 4**, Meta acquired **Conductor**, a startup whose app lets developers run several AI coding agents at the same time. A week earlier, Google's **Android Studio** shipped stable support for "bring your own agent", so developers can plug in third-party coding agents instead of being tied to one.
+
+Neither story is about a better model. Both are about **managing agents**.
+
+## What Conductor does
+
+Conductor's app runs multiple coding agents side by side, each in its own isolated copy of the codebase. A developer hands out tasks, lets the agents work in parallel, then reviews and merges the results. According to SiliconANGLE, it supported agents such as Anthropic's Claude Code and OpenAI's Codex, and the company says more than 100,000 people use it.
+
+Terms weren't disclosed. Per the reporting, the team joins Meta Superintelligence Labs, and Conductor's cloud product is being wound down. InfoWorld framed the deal as part of a broader shift toward **multi-agent development**.
+
+## What changed in Android Studio
+
+Google first announced the feature in September as a preview. The Android Developers Blog describes it as letting you use any AI agent inside Android Studio. Built-in options include Google's own agent alongside Claude and Codex, and more agents connect through the **Agent Client Protocol (ACP)**, an open standard for linking AI agents to code editors. Third-party agents run on the developer's own provider account.
+
+In plain terms: the IDE is becoming a host for agents, not a single assistant.
+
+## Why this matters
+
+Put the two stories together and a pattern appears:
+
+- **Agents are becoming interchangeable.** If an IDE can swap agents through an open protocol, the agent is less of a moat. The workflow around it matters more.
+- **Parallelism is the new productivity lever.** One agent speeds up typing. Five agents on five well-defined tasks change what a small team can ship in a week.
+- **The bottleneck moves to specs and review.** Agents working in parallel need clear, separate tasks. Their output needs a human who can tell "looks right" from "is right".
+
+> The scarce skill is no longer writing the code. It's breaking the work into tasks an agent can't misunderstand, and reviewing what comes back.
+
+## What this looks like in practice
+
+This matches how my team works. On our last two launches, an HRMS and an AI-assisted sales platform, 3 engineers worked alongside AI coding agents. What made that work wasn't a particular agent. It was the process around it:
+
+1. A **PRD** and a clickable **prototype**, so everyone agrees on what we're building.
+2. An **architecture and security review** before any code.
+3. A **phased plan** of small, testable tasks: the unit an agent can pick up and a human can review.
+4. **Tests as the referee.** One launch went out with 798 automated tests passing. Agents can write tests, but a human decides what "correct" means.
+
+Tools like Conductor make step 3 parallel. Protocols like ACP make the agent swappable. Neither removes the need for steps 1, 2 and 4.
+
+## The takeaway
+
+The agent race is turning into an orchestration race. If you're an engineer, the durable skills are the ones around the agent: writing precise specs, splitting work into independent tasks, designing review and test gates, and knowing when to say no to a confident-looking diff.

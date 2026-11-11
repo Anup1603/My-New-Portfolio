@@ -1,0 +1,58 @@
+---
+title: "Syncing 3.6M+ POS Receipts Every 20 Minutes: Checkpoints, Resume, and Selective Repair"
+slug: "pos-sync-checkpoints-selective-repair"
+date: "2026-05-15"
+category: "Engineering"
+excerpt: "A retail chain's store sales sync into our platform every 20 minutes. The receipts table now holds 3.6M+ rows. Three ideas kept that pipeline boring: checkpoints, resume, and repairing only what broke."
+coverImage: "/images/blog/pos-sync-checkpoints-selective-repair/cover.jpg"
+readingTime: "5 min read"
+---
+
+One of the first big systems I built at Anocloud was the POS sync service for a retail chain's home delivery platform. Every **20 minutes** it pulls store sales from the point-of-sale system into our database, so customers can book a home delivery against their receipt. It now holds **3.6M+ receipts**.
+
+The interesting part isn't the volume. It's that a job running 72 times a day will meet every failure mode you can imagine, usually at the worst possible moment. Three ideas kept it boring: **checkpoints**, **resume**, and **selective repair**.
+
+![Pipeline: POS stores feed a sync job every 20 minutes; the job reads from the last checkpoint, upserts receipts idempotently, advances the checkpoint only after a successful write, and a repair tool re-syncs just the affected store and time window](/images/blog/pos-sync-checkpoints-selective-repair/sync-pipeline.svg "Checkpoint, resume, repair: the three ideas that keep a 20-minute sync boring.")
+
+## Checkpoints: remember where you stopped
+
+The naive version of a sync job asks "what changed today?" and pulls everything again. That works until the day's data is large, the source is slow, or the job overlaps with itself.
+
+Instead, the job keeps a **checkpoint**: the last point it successfully synced, per store. Each run asks only for what came after the checkpoint. The rule that matters is the order of operations:
+
+1. Read new receipts after the checkpoint.
+2. Write them to our database.
+3. **Only then** move the checkpoint forward.
+
+If step 2 fails, the checkpoint doesn't move, and the next run simply tries again from the same place.
+
+## Resume: make every run safe to repeat
+
+A job that resumes from a checkpoint will, sooner or later, see the same receipt twice: a run times out after writing but before advancing the checkpoint, or the source resends data.
+
+So every write is an **upsert keyed on the receipt's identity** from the source system. Seeing a receipt twice updates the same row instead of creating a duplicate. That one decision means any run can be repeated, interrupted or overlapped without corrupting data. Resume becomes the default behaviour, not an emergency procedure.
+
+```ts
+// Simplified: one receipt, written idempotently.
+await prisma.receipt.upsert({
+  where: { storeId_receiptNo: { storeId, receiptNo } },
+  create: receipt,
+  update: receipt,
+});
+```
+
+## Selective repair: fix only what broke
+
+Even with checkpoints and upserts, real data goes wrong. A store's terminal was offline for a day. A batch arrived with bad values. Someone asks, "why does store 14 look low for last Tuesday?"
+
+The worst answer is a full resync: hours of reprocessing millions of rows to fix a few hundred. So the service has **selective repair**: re-sync **one store, for one time window**, and leave everything else alone. Because writes are idempotent, repair is just a normal sync with a narrower scope. There's no special code path to trust.
+
+That made support conversations much shorter. "Store 14, Tuesday" became a scoped re-run instead of a project.
+
+## Beyond receipts: SAP snapshots and KPIs
+
+The same platform also takes a **daily SAP stock snapshot** and runs KPI queries on top of the synced data: sales, stock-outs and supplier fill rates for the business dashboards. Snapshots follow the same philosophy. Each day's snapshot is its own record, so history is never overwritten and any day can be rebuilt on its own.
+
+## The takeaway
+
+For a sync job that runs every 20 minutes, assume every run can fail halfway and every record can arrive twice. Advance checkpoints only after successful writes, make every write an upsert so runs are safe to repeat, and build a scoped repair tool before you need it. Then the pipeline stays boring, which is exactly what you want from one that holds 3.6 million receipts.

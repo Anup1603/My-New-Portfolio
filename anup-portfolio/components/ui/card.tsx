@@ -7,7 +7,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-card transition-all duration-300",
+        "spotlight rounded-2xl border border-border bg-card transition-all duration-300",
         className
       )}
       {...props}
@@ -31,11 +31,11 @@ export function GradientBorderCard({
   return (
     <div
       className={cn(
-        "rounded-2xl bg-gradient-to-br from-indigo-500/40 via-violet-500/25 to-cyan-400/40 p-px",
+        "rounded-2xl bg-linear-to-br from-indigo-500/40 via-violet-500/25 to-cyan-400/40 p-px",
         className
       )}
     >
-      <div className={cn("h-full rounded-[calc(1rem-1px)] bg-card", innerClassName)}>
+      <div className={cn("spotlight h-full rounded-[calc(1rem-1px)] bg-card", innerClassName)}>
         {children}
       </div>
     </div>

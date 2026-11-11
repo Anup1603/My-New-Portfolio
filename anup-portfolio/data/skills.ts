@@ -1,8 +1,16 @@
-export type CategoryIcon = "code" | "layout" | "server" | "database" | "cloud" | "bot";
+export type CategoryIcon =
+  | "code"
+  | "layout"
+  | "server"
+  | "database"
+  | "cloud"
+  | "bot"
+  | "shield"
+  | "workflow";
 
 export interface Skill {
   name: string;
-  /** Key into the icon map in components/sections/skills-section.tsx */
+  /** Key into the icon map in components/sections/skills.tsx */
   icon?: string;
 }
 
@@ -14,86 +22,103 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Languages",
-    icon: "code",
+    title: "AI-Native Engineering & LLMs",
+    icon: "bot",
     skills: [
-      { name: "TypeScript", icon: "typescript" },
-      { name: "JavaScript (ES6+)", icon: "javascript" },
-      { name: "Dart", icon: "dart" },
-      { name: "Java" },
-      { name: "C/C++", icon: "cpp" },
+      { name: "Claude Code", icon: "claude" },
+      { name: "Codex" },
+      { name: "AI Coding Agents" },
+      { name: "Spec-Driven Development" },
+      { name: "AI Code Review" },
+      { name: "Gemini", icon: "gemini" },
+      { name: "Groq" },
+      { name: "OpenRouter", icon: "openrouter" },
+      { name: "Prompt Engineering" },
+      { name: "Human-in-the-Loop AI" },
+    ],
+  },
+  {
+    title: "Product & Delivery",
+    icon: "workflow",
+    skills: [
+      { name: "Interactive Prototyping" },
+      { name: "System Design" },
+      { name: "Security Review" },
+      { name: "Phased Delivery" },
+      { name: "Team Leadership" },
+    ],
+  },
+  {
+    title: "Backend",
+    icon: "server",
+    skills: [
+      { name: "Node.js", icon: "node" },
+      { name: "NestJS", icon: "nestjs" },
+      { name: "Express.js", icon: "express" },
+      { name: "REST APIs" },
+      { name: "WebSockets" },
+      { name: "Prisma ORM", icon: "prisma" },
+      { name: "Zod", icon: "zod" },
+      { name: "Swagger / OpenAPI", icon: "swagger" },
     ],
   },
   {
     title: "Frontend & Mobile",
     icon: "layout",
     skills: [
-      { name: "React.js", icon: "react" },
+      { name: "React", icon: "react" },
       { name: "Next.js", icon: "nextjs" },
       { name: "Redux Toolkit", icon: "redux" },
       { name: "Tailwind CSS", icon: "tailwind" },
       { name: "shadcn/ui" },
-      { name: "Material UI", icon: "mui" },
       { name: "Flutter", icon: "flutter" },
       { name: "React Native", icon: "react" },
     ],
   },
   {
-    title: "Backend & Architecture",
-    icon: "server",
-    skills: [
-      { name: "NestJS", icon: "nestjs" },
-      { name: "Node.js", icon: "node" },
-      { name: "Express.js", icon: "express" },
-      { name: "RESTful APIs" },
-      { name: "WebSockets" },
-      { name: "SOA" },
-      { name: "RBAC" },
-      { name: "JWT/OTP Authentication" },
-    ],
-  },
-  {
-    title: "Databases & Integrations",
+    title: "Languages & Databases",
     icon: "database",
     skills: [
+      { name: "TypeScript", icon: "typescript" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "SQL" },
+      { name: "Java" },
+      { name: "C++", icon: "cpp" },
+      { name: "Dart", icon: "dart" },
       { name: "PostgreSQL", icon: "postgresql" },
       { name: "MySQL", icon: "mysql" },
       { name: "MongoDB", icon: "mongodb" },
-      { name: "Prisma ORM", icon: "prisma" },
       { name: "Redis", icon: "redis" },
-      { name: "Google Cloud SQL", icon: "gcloud" },
-      { name: "POS Sync" },
-      { name: "SAP Sync", icon: "sap" },
     ],
   },
   {
-    title: "Cloud, DevOps & QA",
+    title: "Cloud & DevOps",
     icon: "cloud",
     skills: [
-      { name: "GCP", icon: "gcloud" },
+      { name: "GCP Cloud Run", icon: "gcloud" },
+      { name: "Cloud SQL", icon: "gcloud" },
+      { name: "Compute Engine", icon: "gcloud" },
+      { name: "AWS S3 / SES / SNS" },
       { name: "Docker", icon: "docker" },
       { name: "Nginx", icon: "nginx" },
-      { name: "CI/CD Pipelines" },
-      { name: "Compute Engine", icon: "gcloud" },
-      { name: "Cloud Storage", icon: "gcloud" },
-      { name: "AWS S3" },
-      { name: "SSL" },
-      { name: "Jest", icon: "jest" },
-      { name: "Postman", icon: "postman" },
-      { name: "Swagger", icon: "swagger" },
+      { name: "CI/CD" },
+      { name: "Git", icon: "git" },
+      { name: "Linux", icon: "linux" },
     ],
   },
   {
-    title: "AI & Tools",
-    icon: "bot",
+    title: "Testing & Security",
+    icon: "shield",
     skills: [
-      { name: "LLM API Integration (Gemini)", icon: "gemini" },
-      { name: "Provider-Agnostic AI Layers" },
-      { name: "ChatGPT/Claude/Codex Agents", icon: "claude" },
-      { name: "Prompt-Driven Debugging" },
-      { name: "Test-Case Generation" },
-      { name: "Git", icon: "git" },
-      { name: "Linux/Shell", icon: "linux" },
+      { name: "Playwright" },
+      { name: "Vitest", icon: "vitest" },
+      { name: "Jest", icon: "jest" },
+      { name: "Postman", icon: "postman" },
+      { name: "End-to-End Testing" },
+      { name: "UAT" },
+      { name: "RBAC" },
+      { name: "JWT" },
+      { name: "2FA" },
     ],
   },
 ];

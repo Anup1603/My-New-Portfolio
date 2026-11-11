@@ -52,7 +52,7 @@ export function ProjectModal({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-80 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm sm:p-6"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -77,14 +77,29 @@ export function ProjectModal({
 
         <div className="overflow-y-auto">
           {/* Gallery */}
-          <div className="relative aspect-video w-full shrink-0 bg-elevated">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              key={project.images[index]}
-              src={project.images[index]}
-              alt={`${project.title} — screenshot ${index + 1} of ${count}`}
-              className="h-full w-full object-cover"
-            />
+          <div
+            className={cn(
+              "relative aspect-video w-full shrink-0 bg-elevated",
+              count === 0 && "bg-linear-to-br",
+              count === 0 && project.gradient
+            )}
+          >
+            {count > 0 ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={project.images[index]}
+                src={project.images[index]}
+                alt={`${project.title} — screenshot ${index + 1} of ${count}`}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <span
+                className="absolute inset-0 flex select-none items-center justify-center text-8xl font-bold tracking-tighter text-white/25"
+                aria-hidden
+              >
+                {project.monogram}
+              </span>
+            )}
             {count > 1 ? (
               <>
                 <button

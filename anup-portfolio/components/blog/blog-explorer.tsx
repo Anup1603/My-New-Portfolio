@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PostCard, categoryBadgeVariant } from "@/components/blog/post-card";
 import { StaggerContainer, StaggerItem } from "@/components/motion";
+import { CoverTransition } from "@/components/blog/cover-transition";
 
 const allCategories = [
   "Tech News",
@@ -23,22 +24,24 @@ function FeaturedPost({ post }: { post: PostMeta }) {
   return (
     <Link href={`/blog/${post.slug}`} className="group mb-14 block">
       <article className="grid overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-indigo-500/5 lg:grid-cols-2">
-        <div className="relative aspect-1200/630 lg:aspect-auto lg:min-h-80">
-          <Image
-            src={post.coverImage}
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-        </div>
+        <CoverTransition slug={post.slug}>
+          <div className="relative aspect-1200/630 overflow-hidden lg:aspect-auto lg:h-full lg:min-h-80">
+            <Image
+              src={post.coverImage}
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+        </CoverTransition>
         <div className="flex flex-col justify-center p-8 sm:p-10">
           <div className="flex items-center gap-3">
             <Badge variant={categoryBadgeVariant(post.category)}>
               {post.category}
             </Badge>
-            <Badge variant="outline">Latest</Badge>
+            <Badge variant="outline">{post.featured ? "Featured" : "Latest"}</Badge>
           </div>
           <h2 className="mt-4 text-2xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-primary sm:text-3xl">
             {post.title}
@@ -84,7 +87,9 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
       );
   }, [posts, query, category]);
 
-  const [featured, ...rest] = posts;
+  // Posts arrive newest-first, so find() picks the newest pinned post.
+  const featured = posts.find((p) => p.featured) ?? posts[0];
+  const rest = posts.filter((p) => p !== featured);
   const gridPosts = isFiltering ? filtered : rest;
 
   return (

@@ -20,6 +20,7 @@ import { TableOfContents } from "@/components/blog/toc";
 import { ShareButtons } from "@/components/blog/share-buttons";
 import { PostCard, categoryBadgeVariant } from "@/components/blog/post-card";
 import { Badge } from "@/components/ui/badge";
+import { CoverTransition } from "@/components/blog/cover-transition";
 import { Card } from "@/components/ui/card";
 
 interface PageProps {
@@ -104,16 +105,18 @@ export default async function BlogPostPage({ params }: PageProps) {
       </div>
 
       {/* Cover */}
-      <div className="relative mx-auto mt-10 aspect-[1200/630] max-w-4xl overflow-hidden rounded-2xl border border-border">
-        <Image
-          src={meta.coverImage}
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 896px"
-          className="object-cover"
-        />
-      </div>
+      <CoverTransition slug={meta.slug}>
+        <div className="relative mx-auto mt-10 aspect-1200/630 max-w-4xl overflow-hidden rounded-2xl border border-border">
+          <Image
+            src={meta.coverImage}
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 896px"
+            className="object-cover"
+          />
+        </div>
+      </CoverTransition>
 
       {/* Body + sticky TOC */}
       <div className="mx-auto mt-12 grid max-w-4xl gap-12 lg:max-w-none lg:grid-cols-[minmax(0,1fr)_240px] lg:px-16">

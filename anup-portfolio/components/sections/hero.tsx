@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import type { IconType } from "react-icons";
 import { FaLinkedin } from "react-icons/fa6";
 import {
+  SiClaude,
   SiDocker,
   SiGooglecloud,
   SiGooglegemini,
   SiNestjs,
   SiNextdotjs,
   SiPostgresql,
+  SiPrisma,
 } from "react-icons/si";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -28,6 +30,8 @@ const badgeIcons: Record<string, IconType> = {
   PostgreSQL: SiPostgresql,
   Docker: SiDocker,
   "Gemini AI": SiGooglegemini,
+  "Claude Code": SiClaude,
+  Prisma: SiPrisma,
 };
 
 const badgePositions = [
@@ -73,25 +77,14 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden">
-      {/* Aurora gradient mesh + dot grid + particle constellation background */}
+      {/* Background: static aurora glow + dot grid; the particle
+          constellation is the one moving effect, on purpose. */}
       <div className="absolute inset-0 -z-10" aria-hidden>
-        <div className="dot-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black_20%,transparent_80%)]" />
-        <ParticleField className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)]" />
-        <motion.div
-          className="absolute -top-32 left-1/4 size-[480px] rounded-full bg-primary/20 blur-[140px]"
-          animate={{ x: [0, 40, 0], y: [0, 24, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute -top-16 right-1/5 size-[380px] rounded-full bg-accent-violet/15 blur-[130px]"
-          animate={{ x: [0, -32, 0], y: [0, 32, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute top-64 left-1/2 size-[320px] rounded-full bg-accent-cyan/10 blur-[120px]"
-          animate={{ x: [0, 28, 0], y: [0, -20, 0] }}
-          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
-        />
+        <div className="dot-grid absolute inset-0 mask-[linear-gradient(to_bottom,black_20%,transparent_80%)]" />
+        <div className="absolute -top-32 left-1/4 size-120 rounded-full bg-primary/20 blur-[140px]" />
+        <div className="absolute -top-16 right-1/5 size-95 rounded-full bg-accent-violet/15 blur-[130px]" />
+        <div className="absolute top-64 left-1/2 size-80 rounded-full bg-accent-cyan/10 blur-[120px]" />
+        <ParticleField className="absolute inset-0 mask-[linear-gradient(to_bottom,black_60%,transparent_100%)]" />
       </div>
 
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr] lg:pb-28">
@@ -117,21 +110,28 @@ export function Hero() {
           </motion.div>
 
           <h1 className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+            {/* Screen readers get the sentence once; the per-word
+                animation spans below are visual only. */}
+            <span className="sr-only">{site.headline}</span>
+            <span aria-hidden>
             {words.map((word, i) => (
+              <Fragment key={`${word}-${i}`}>
               <motion.span
-                key={`${word}-${i}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 + i * 0.05 }}
                 className={cn(
                   "inline-block",
-                  word === "AI-Powered" && "aurora-text"
+                  word.replace(/[^\w-]/g, "") === site.headlineHighlight &&
+                    "aurora-text"
                 )}
               >
                 {word}
-                {i < words.length - 1 ? " " : ""}
               </motion.span>
+              {i < words.length - 1 ? " " : null}
+              </Fragment>
             ))}
+            </span>
           </h1>
 
           <motion.p
@@ -151,9 +151,7 @@ export function Hero() {
             transition={{ duration: 0.5, ease: "easeOut", delay: 0.6 }}
             className="mt-4 max-w-xl leading-relaxed text-muted-foreground"
           >
-            I ship multi-tenant SaaS to 10+ enterprise clients on NestJS, Next.js,
-            and GCP — secure backends, POS/SAP synchronization, and AI/LLM-integrated
-            platforms across retail, healthcare, and finance.
+            {site.intro}
           </motion.p>
 
           <motion.div
@@ -194,6 +192,7 @@ export function Hero() {
                 value={stat.value}
                 suffix={stat.suffix}
                 label={stat.label}
+                decimals={stat.decimals}
                 className="text-left"
               />
             ))}
@@ -229,12 +228,13 @@ export function Hero() {
             return (
               <motion.span
                 key={badge}
-                animate={{ y: [0, -8, 0] }}
+                initial={{ opacity: 0, y: 10, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{
-                  duration: 4 + i * 0.6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: i * 0.4,
+                  type: "spring",
+                  bounce: 0.35,
+                  duration: 0.6,
+                  delay: 0.8 + i * 0.08,
                 }}
                 className={cn(
                   "absolute hidden items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1.5 text-xs font-medium shadow-lg backdrop-blur-md md:inline-flex",

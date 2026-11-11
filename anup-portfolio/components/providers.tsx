@@ -2,6 +2,7 @@
 
 import { ThemeProvider } from "next-themes";
 import { MotionConfig } from "framer-motion";
+import { SpotlightTracker } from "@/components/spotlight";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -11,7 +12,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
       enableSystem={false}
       disableTransitionOnChange
     >
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      <MotionConfig reducedMotion="user">
+        <SpotlightTracker />
+        {children}
+      </MotionConfig>
     </ThemeProvider>
   );
 }

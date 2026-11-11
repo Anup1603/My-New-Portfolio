@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${site.name} — Full-Stack Developer, Cloud Engineer & AI Application Builder`;
+export const alt = `${site.name} — ${site.title}`;
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -54,7 +54,7 @@ export default function OpengraphImage() {
             color: "#A1A1AA",
           }}
         >
-          Full-Stack Developer · Cloud Engineer · AI Application Builder
+          {site.title} · PRD → Launch · 4× Google Cloud Certified
         </div>
         <div
           style={{

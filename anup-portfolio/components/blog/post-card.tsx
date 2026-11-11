@@ -5,6 +5,7 @@ import type { PostMeta } from "@/lib/blog";
 import { formatDate } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { CoverTransition } from "@/components/blog/cover-transition";
 
 const categoryVariant = {
   "Tech News": "cyan",
@@ -23,14 +24,18 @@ export function PostCard({ post }: { post: PostMeta }) {
   return (
     <Link href={`/blog/${post.slug}`} className="group block h-full">
       <Card className="flex h-full flex-col overflow-hidden hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-indigo-500/5">
-        <div className="relative aspect-[1200/630] overflow-hidden">
-          <Image
-            src={post.coverImage}
-            alt=""
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
+        <div className="relative aspect-1200/630 overflow-hidden">
+          <CoverTransition slug={post.slug}>
+            <div className="absolute inset-0">
+              <Image
+                src={post.coverImage}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          </CoverTransition>
           <Badge
             variant={categoryBadgeVariant(post.category)}
             className="absolute left-4 top-4 backdrop-blur-sm"

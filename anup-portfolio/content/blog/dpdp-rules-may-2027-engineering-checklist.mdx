@@ -1,0 +1,74 @@
+---
+title: "Six Months to India's DPDP Deadline: What Engineers Should Build Now"
+slug: "dpdp-rules-may-2027-engineering-checklist"
+date: "2026-11-10"
+category: "Tech News"
+excerpt: "India's DPDP Rules were notified in November 2025 with an 18-month runway, so most obligations land in May 2027. Here is what that means for the people who actually build the software."
+coverImage: "/images/blog/dpdp-rules-may-2027-engineering-checklist/cover.jpg"
+readingTime: "6 min read"
+sources:
+  - title: "PIB — Digital Personal Data Protection Rules, 2025 (backgrounder, Nov 2025)"
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf"
+  - title: "Legal 500 / Saga Legal — The privacy timer starts now: the DPDP Rules and the 18-month countdown"
+    url: "https://www.legal500.com/firms/237811-saga-legal/c-india/news-and-developments/the-privacy-timer-starts-now-analysing-the-dpdp-rules-and-its-18-month-countdown"
+  - title: "SCC Online — Digital Personal Data Protection Rules 2025: key highlights"
+    url: "https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/"
+  - title: "Outlook Business — Govt notifies DPDP Rules; experts flag need for data mapping and consent systems"
+    url: "https://www.outlookbusiness.com/deeptech/tech/govt-notifies-dpdp-rules-experts-flag-need-for-data-mapping-consent-systems"
+---
+
+A year ago this month, the Government of India notified the **Digital Personal Data Protection (DPDP) Rules, 2025**. That finally made the 2023 DPDP Act enforceable. Most of the obligations come with an 18-month runway, which puts the real deadline around **May 2027**.
+
+That is six months away. For legal teams, it's a policy project. For engineers, it's a backlog.
+
+## The timeline in one paragraph
+
+According to PIB's release, the Rules were notified in **November 2025** and roll out in phases. A few provisions applied immediately. Rules for **Consent Managers** apply after **12 months**, which is this month. Most of the substantive obligations on companies that handle personal data apply after **18 months**, around mid-May 2027. Law-firm analyses differ by a day on the exact date (13 vs 14 November 2025), so plan for May, not a specific Tuesday.
+
+> Treat May 2027 as the date your systems must already work, not the date you start building them.
+
+## What changes for the software
+
+The DPDP framework is written in legal language, but most of it turns into very concrete engineering work. Experts quoted when the Rules were notified kept returning to two things: **data mapping** and **consent systems**. In practice, that means:
+
+### 1. Know where personal data lives
+
+You can't protect, export or delete what you can't find. Build (or document) a map of every table, bucket, log and third-party service that holds personal data, and why. This is boring work, and it's the foundation for everything else.
+
+### 2. Consent you can prove
+
+Consent needs to be specific, recorded, and as easy to withdraw as it was to give. For engineers, that means consent is **data**: who agreed, to what purpose, when, and through which notice version. A checkbox that only sets a boolean isn't enough.
+
+### 3. Access control and masking by default
+
+Most products already have logins. Fewer have **role-based access** that limits who sees which personal fields. Masking ID numbers and bank details in the UI, and showing them only to roles that need them, is cheap to build and expensive to retrofit.
+
+### 4. Audit trails
+
+When something goes wrong, you need to answer "who saw or changed this, and when?" in minutes, not days. Append-only audit logs for access to sensitive records, approvals and exports turn an incident from guesswork into a timeline.
+
+### 5. Breach readiness
+
+The Rules set out how breaches must be reported to the Data Protection Board and to affected people. Read the exact timelines in the official text. Whatever they are, you need to be able to **detect**, **scope** and **explain** a breach fast. That comes from the four items above, not from a document written after the fact.
+
+## What I learned building for it
+
+On a recent AI-assisted sales outreach platform I worked on, we treated DPDP as a design input rather than a launch checklist. It shipped with **2FA, role-based access, rate limits and an audit trail**, and every AI-drafted message is approved by a person before it is sent.
+
+None of those were "compliance features". They were just how the product worked, and that's the point. Retrofitting consent records and audit logs into a live system means migrations, backfills and awkward questions about historical data. Building them in from the start costs a few extra tables.
+
+## A six-month plan
+
+If you're starting now, here is a reasonable order:
+
+1. **Month 1:** data map. Every store of personal data, its purpose, its owner.
+2. **Months 2–3:** access control and masking on the most sensitive fields. Add audit logging around them.
+3. **Months 3–4:** consent records and withdrawal flows, versioned against your privacy notice.
+4. **Month 5:** retention and deletion jobs, plus a tested process for data-subject requests.
+5. **Month 6:** a breach drill. Practise detecting, scoping and reporting a fake incident end to end.
+
+## The takeaway
+
+The DPDP deadline is a legal date, but the work is mostly engineering: know where personal data lives, record consent as data, restrict and mask by role, log access, and rehearse incidents. Teams that start now will ship it as normal product work. Teams that start in April will ship it as a crisis.
+
+_This post is an engineer's reading of public sources, not legal advice. Check the official Rules and talk to counsel for your specific obligations._

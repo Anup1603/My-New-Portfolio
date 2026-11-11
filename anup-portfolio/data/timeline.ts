@@ -11,18 +11,18 @@ export interface Milestone {
 
 export const timeline: Milestone[] = [
   {
-    date: "July 2024",
+    date: "2024",
     title: "B.Tech in Information Technology",
     org: "RCC Institute of Information Technology, Kolkata",
     description: "Graduated with a CGPA of 8.52/10.",
     icon: "graduation",
   },
   {
-    date: "August 2024",
-    title: "Software Developer at Anocloud",
-    org: "Anocloud · Jamshedpur, India",
+    date: "July 2024",
+    title: "Technical Trainee at Anocloud",
+    org: "Anocloud · Remote",
     description:
-      "Joined as a Software Developer, building production systems for enterprise retail clients from day one.",
+      "Joined as a Technical Trainee, building and testing production systems for client projects from the start.",
     icon: "briefcase",
   },
   {
@@ -32,6 +32,14 @@ export const timeline: Milestone[] = [
     description:
       "Validated hands-on skills across GCP compute, networking, storage, and deployment fundamentals.",
     icon: "badge",
+  },
+  {
+    date: "February 2025",
+    title: "Software Engineer at Anocloud",
+    org: "Anocloud · Remote",
+    description:
+      "Promoted to Software Engineer, owning full-stack products for clients in retail, healthcare, finance, HR and sales.",
+    icon: "briefcase",
   },
   {
     date: "2025",
@@ -51,17 +59,17 @@ export const timeline: Milestone[] = [
   },
   {
     date: "Now",
-    title: "Multi-tenant SaaS & AI-integrated products",
+    title: "Leading products from PRD to launch",
     description:
-      "Building multi-tenant SaaS platforms and AI/LLM-integrated products across retail, healthcare, and finance.",
+      "Taking products from requirements to launch with a small team and AI coding agents, using a repeatable, test-gated delivery process.",
     icon: "rocket",
     current: true,
   },
 ];
 
 export const currentFocus = [
-  "Secure multi-tenant backends",
-  "POS/SAP synchronization",
-  "RBAC systems",
-  "AI/LLM-integrated platforms",
+  "AI-native delivery with coding agents",
+  "Spec-driven development: PRD → prototype → plan",
+  "Human-in-the-loop AI features",
+  "Security reviews: RBAC, 2FA, audit trails",
 ];

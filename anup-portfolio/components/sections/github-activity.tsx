@@ -6,6 +6,7 @@ import { useTheme } from "next-themes";
 import { BookMarked, Users } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { site } from "@/data/site";
+import { useMounted } from "@/lib/use-mounted";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/motion";
 import { Card } from "@/components/ui/card";
@@ -74,12 +75,10 @@ function CalendarFallback() {
 
 export function GithubActivity() {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [stats, setStats] = useState<GhStats | null>(null);
 
   useEffect(() => {
-    setMounted(true);
-
     let cancelled = false;
     async function load() {
       try {

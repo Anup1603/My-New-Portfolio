@@ -1,0 +1,56 @@
+<svg viewBox="0 0 1000 540" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="POS sync pipeline: read after checkpoint, idempotent upsert, advance checkpoint only after success, and a scoped repair tool for one store and time window">
+  <defs>
+    <linearGradient id="ps-db" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="540" fill="#111118"/>
+  <rect x="0.5" y="0.5" width="999" height="539" fill="none" stroke="#2a323c"/>
+
+  <text x="60" y="62" font-size="30" font-weight="bold" fill="#eaedf0">Checkpoint, resume, repair</text>
+  <text x="60" y="94" font-size="16" fill="#8b96a3">Store sales sync every 20 minutes · 3.6M+ receipts and counting</text>
+
+  <!-- main row -->
+  <rect x="60" y="150" width="160" height="80" rx="12" fill="#1a1a24" stroke="#2a323c"/>
+  <text x="140" y="183" text-anchor="middle" font-size="15" font-weight="bold" fill="#eaedf0">POS stores</text>
+  <text x="140" y="206" text-anchor="middle" font-size="12" fill="#8b96a3">sales &amp; receipts</text>
+
+  <rect x="270" y="150" width="180" height="80" rx="12" fill="#1e1b3a" stroke="#8b5cf6"/>
+  <text x="360" y="183" text-anchor="middle" font-size="15" font-weight="bold" fill="#c4b5fd">Read after checkpoint</text>
+  <text x="360" y="206" text-anchor="middle" font-size="12" fill="#8b96a3">only what's new, per store</text>
+
+  <rect x="500" y="150" width="180" height="80" rx="12" fill="#12303a" stroke="#22d3ee"/>
+  <text x="590" y="183" text-anchor="middle" font-size="15" font-weight="bold" fill="#67e8f9">Upsert receipts</text>
+  <text x="590" y="206" text-anchor="middle" font-size="12" fill="#8b96a3">store + receipt no. = key</text>
+
+  <rect x="730" y="150" width="210" height="80" rx="12" fill="url(#ps-db)"/>
+  <text x="835" y="183" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Advance checkpoint</text>
+  <text x="835" y="206" text-anchor="middle" font-size="12" fill="#f1f5ff">only after the write succeeds</text>
+
+  <g stroke="#5e6975" stroke-width="2.5" fill="#5e6975">
+    <line x1="220" y1="190" x2="258" y2="190"/><path d="M252 184 L 264 190 L 252 196 Z"/>
+    <line x1="450" y1="190" x2="488" y2="190"/><path d="M482 184 L 494 190 L 482 196 Z"/>
+    <line x1="680" y1="190" x2="718" y2="190"/><path d="M712 184 L 724 190 L 712 196 Z"/>
+  </g>
+
+  <!-- every 20 min loop -->
+  <path d="M835 230 C 835 300 360 300 360 236" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="4 7" stroke-linecap="round"/>
+  <path d="M354 244 L 360 232 L 366 244 Z" fill="#a78bfa"/>
+  <text x="608" y="312" font-size="13" font-style="italic" fill="#a78bfa">every 20 min · a failed run retries from the checkpoint</text>
+
+  <!-- repair -->
+  <rect x="60" y="350" width="420" height="100" rx="12" fill="#2b1f0d" stroke="#f59e0b"/>
+  <text x="84" y="384" font-size="16" font-weight="bold" fill="#fbbf24">Selective repair</text>
+  <text x="84" y="410" font-size="13" fill="#c9a35c">re-sync one store for one time window,</text>
+  <text x="84" y="430" font-size="13" fill="#c9a35c">e.g. "store 14, last Tuesday", not everything</text>
+  <path d="M480 400 C 560 400 590 320 590 240" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M584 248 L 590 236 L 596 248 Z" fill="#f59e0b"/>
+
+  <!-- snapshot -->
+  <rect x="560" y="350" width="380" height="100" rx="12" fill="#1a1a24" stroke="#2a323c"/>
+  <text x="584" y="384" font-size="16" font-weight="bold" fill="#eaedf0">Daily SAP stock snapshot</text>
+  <text x="584" y="410" font-size="13" fill="#8b96a3">one record per day, never overwritten</text>
+  <text x="584" y="430" font-size="13" fill="#8b96a3">KPIs: sales · stock-outs · supplier fill rates</text>
+
+  <text x="60" y="500" font-size="14" font-style="italic" fill="#8b96a3">Idempotent writes make resume and repair the same code path: just a sync with a narrower scope.</text>
+</svg>

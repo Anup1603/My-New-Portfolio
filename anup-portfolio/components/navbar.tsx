@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { FileDown } from "lucide-react";
+import { FileDown, Search } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa6";
 import { cn } from "@/lib/utils";
 import { site } from "@/data/site";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { openCommandPalette } from "@/components/command-palette";
 
 const links = [
   { href: "/", label: "Home" },
@@ -24,7 +25,10 @@ export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/70 backdrop-blur-xl">
+    <header
+      className="sticky top-0 z-50 border-b border-border bg-background/70 backdrop-blur-xl"
+      style={{ viewTransitionName: "site-header" }}
+    >
       <nav
         aria-label="Main navigation"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
@@ -69,6 +73,17 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            aria-label="Open command menu (Ctrl or Command + K)"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-elevated hover:text-foreground md:pr-2"
+          >
+            <Search className="size-4" aria-hidden />
+            <kbd className="hidden rounded border border-border px-1.5 font-mono text-[10px] md:inline">
+              ⌘K
+            </kbd>
+          </button>
           <ThemeToggle />
           <a
             href={site.resumeUrl}

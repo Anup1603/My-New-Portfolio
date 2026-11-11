@@ -5,6 +5,8 @@ import { Providers } from "@/components/providers";
 import { Navbar } from "@/components/navbar";
 import { MobileNav } from "@/components/mobile-nav";
 import { Footer } from "@/components/footer";
+import { CommandPalette } from "@/components/command-palette";
+import { getAllPosts } from "@/lib/blog";
 import { site } from "@/data/site";
 
 const geistSans = Geist({
@@ -25,18 +27,20 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Full-Stack Developer, Cloud Engineer & AI Application Builder`,
+    default: `${site.name} — ${site.title}`,
     template: `%s — ${site.name}`,
   },
   description: site.summary,
   keywords: [
-    "Full-Stack Developer",
-    "Cloud Engineer",
+    "AI-Native Software Engineer",
+    "Full-Stack Engineer",
+    "Claude Code",
+    "AI Coding Agents",
     "NestJS",
     "Next.js",
     "Google Cloud",
-    "Multi-Tenant SaaS",
-    "AI Applications",
+    "Product Engineering",
+    "Human-in-the-Loop AI",
     site.name,
   ],
   authors: [{ name: site.name, url: site.url }],
@@ -45,13 +49,13 @@ export const metadata: Metadata = {
     type: "website",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Full-Stack Developer, Cloud Engineer & AI Application Builder`,
+    title: `${site.name} — ${site.title}`,
     description: site.summary,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Full-Stack Developer & AI Application Builder`,
+    title: `${site.name} — ${site.title}`,
     description: site.summary,
   },
   robots: { index: true, follow: true },
@@ -83,6 +87,9 @@ export default function RootLayout({
           {/* Spacer so the fixed bottom nav never covers page content */}
           <div className="h-14 lg:hidden" aria-hidden />
           <MobileNav />
+          <CommandPalette
+            posts={getAllPosts().map(({ slug, title, category }) => ({ slug, title, category }))}
+          />
         </Providers>
       </body>
     </html>

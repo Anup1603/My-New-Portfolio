@@ -23,10 +23,7 @@ function ProjectVisual({
 
   // Auto-advance the screenshot slideshow while the card is hovered.
   useEffect(() => {
-    if (!hovered || count < 2) {
-      setIndex(0);
-      return;
-    }
+    if (!hovered || count < 2) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % count), 1100);
     return () => clearInterval(id);
   }, [hovered, count]);
@@ -34,9 +31,12 @@ function ProjectVisual({
   return (
     <div
       onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseLeave={() => {
+        setHovered(false);
+        setIndex(0);
+      }}
       className={cn(
-        "relative overflow-hidden bg-gradient-to-br",
+        "relative overflow-hidden bg-linear-to-br",
         project.gradient,
         className
       )}
@@ -91,10 +91,12 @@ function ProjectVisual({
           ))}
         </div>
       ) : null}
-      <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1.5 text-xs font-medium text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-        <Images className="size-3.5" aria-hidden />
-        {count} screenshots
-      </span>
+      {count > 0 ? (
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1.5 text-xs font-medium text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+          <Images className="size-3.5" aria-hidden />
+          {count} {count === 1 ? "screenshot" : "screenshots"}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -159,20 +161,15 @@ function ProjectLinksRow({
   );
 }
 
-/** Shared card-level interaction: click/Enter anywhere opens the modal. */
+/**
+ * Mouse convenience: clicking anywhere on the card opens the modal. The card
+ * is deliberately NOT a role="button" (it contains real buttons and links,
+ * and nested interactive controls confuse screen readers); keyboard and
+ * assistive-tech users use the "View Details" button instead.
+ */
 function cardInteraction(onOpen?: () => void) {
   if (!onOpen) return {};
-  return {
-    role: "button" as const,
-    tabIndex: 0,
-    onClick: onOpen,
-    onKeyDown: (e: React.KeyboardEvent) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        onOpen();
-      }
-    },
-  };
+  return { onClick: onOpen };
 }
 
 export function FeaturedProjectCard({
@@ -189,13 +186,13 @@ export function FeaturedProjectCard({
       {...cardInteraction(onOpen)}
       className={cn(
         "group grid overflow-hidden hover:border-primary/30 hover:shadow-xl hover:shadow-indigo-500/5 md:grid-cols-2",
-        onOpen && "cursor-pointer focus-visible:outline-2 focus-visible:outline-primary"
+        onOpen && "cursor-pointer"
       )}
     >
       <ProjectVisual
         project={project}
         className={cn(
-          "aspect-[16/10] w-full md:aspect-auto md:min-h-full",
+          "aspect-16/10 w-full md:aspect-auto md:min-h-full",
           flip && "md:order-last"
         )}
       />
@@ -252,10 +249,10 @@ export function CompactProjectCard({
       {...cardInteraction(onOpen)}
       className={cn(
         "group flex h-full flex-col overflow-hidden hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-indigo-500/5",
-        onOpen && "cursor-pointer focus-visible:outline-2 focus-visible:outline-primary"
+        onOpen && "cursor-pointer"
       )}
     >
-      <ProjectVisual project={project} className="aspect-[16/10] w-full" />
+      <ProjectVisual project={project} className="aspect-16/10 w-full" />
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-semibold">{project.title}</h3>
         <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">

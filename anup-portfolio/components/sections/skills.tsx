@@ -7,7 +7,9 @@ import {
   Database,
   LayoutTemplate,
   Server,
+  ShieldCheck,
   Sparkles,
+  Workflow,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { IconType } from "react-icons";
@@ -31,6 +33,7 @@ import {
   SiClaude,
   SiNginx,
   SiNodedotjs,
+  SiOpenrouter,
   SiPostgresql,
   SiPostman,
   SiPrisma,
@@ -41,6 +44,8 @@ import {
   SiSwagger,
   SiTailwindcss,
   SiTypescript,
+  SiVitest,
+  SiZod,
 } from "react-icons/si";
 import { skillCategories, type CategoryIcon } from "@/data/skills";
 import { SectionHeading } from "@/components/section-heading";
@@ -54,6 +59,8 @@ const categoryIcons: Record<CategoryIcon, LucideIcon> = {
   database: Database,
   cloud: Cloud,
   bot: Bot,
+  shield: ShieldCheck,
+  workflow: Workflow,
 };
 
 const techIcons: Record<string, IconType> = {
@@ -86,6 +93,9 @@ const techIcons: Record<string, IconType> = {
   claude: SiClaude,
   git: SiGit,
   linux: SiLinux,
+  openrouter: SiOpenrouter,
+  vitest: SiVitest,
+  zod: SiZod,
 };
 
 export function Skills() {
@@ -93,8 +103,8 @@ export function Skills() {
     <section id="skills" className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
       <SectionHeading
         eyebrow="Skills"
-        title="A full-stack, cloud-native toolkit"
-        description="The technology ecosystem I work in daily — from typed frontends to production cloud infrastructure."
+        title="An AI-native, full-stack toolkit"
+        description="How I build: AI coding agents and spec-driven delivery on top of a typed, tested, cloud-native stack."
       />
 
       <StaggerContainer className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">

@@ -28,14 +28,14 @@ export function Journey() {
     <section id="about" className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
       <SectionHeading
         eyebrow="The Journey"
-        title="From Kolkata classrooms to production cloud systems"
-        description="Education, certifications, and career milestones — compressed into two intense years of shipping."
+        title="From trainee to shipping products end to end"
+        description="Education, certifications and career milestones, compressed into two intense years of shipping."
       />
 
       <div className="grid gap-12 lg:grid-cols-[1fr_340px]">
         <ol className="relative">
           <span
-            className="absolute bottom-6 left-[15px] top-2 w-px bg-gradient-to-b from-primary/60 via-accent-violet/30 to-transparent"
+            className="absolute bottom-6 left-3.75 top-2 w-px bg-linear-to-b from-primary/60 via-accent-violet/30 to-transparent"
             aria-hidden
           />
           {timeline.map((milestone, i) => {
