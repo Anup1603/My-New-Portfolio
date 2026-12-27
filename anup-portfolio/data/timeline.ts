@@ -18,9 +18,9 @@ export const timeline: Milestone[] = [
     icon: "graduation",
   },
   {
-    date: "July 2024",
-    title: "Technical Trainee at Anocloud",
-    org: "Anocloud · Remote",
+    date: "August 2024",
+    title: "Technical Trainee at AnoCloud",
+    org: "AnoCloud · Remote",
     description:
       "Joined as a Technical Trainee, building and testing production systems for client projects from the start.",
     icon: "briefcase",
@@ -35,41 +35,41 @@ export const timeline: Milestone[] = [
   },
   {
     date: "February 2025",
-    title: "Software Engineer at Anocloud",
-    org: "Anocloud · Remote",
+    title: "Software Engineer at AnoCloud",
+    org: "AnoCloud · Remote",
     description:
       "Promoted to Software Engineer, owning full-stack products for clients in retail, healthcare, finance, HR and sales.",
     icon: "briefcase",
   },
   {
     date: "2025",
-    title: "Professional Cloud Database Engineer",
+    title: "Professional Cloud Architect & Professional Cloud Database Engineer",
     org: "Google Cloud Certified",
     description:
-      "Professional-level certification in designing, managing, and optimizing cloud database systems.",
+      "Two professional-level certifications: designing secure, scalable cloud systems, and running cloud databases.",
     icon: "award",
   },
   {
     date: "2026",
-    title: "Professional Cloud Architect & Professional ML Engineer",
+    title: "Professional Machine Learning Engineer",
     org: "Google Cloud Certified",
     description:
-      "Two more professional-level certifications — cloud architecture and productionizing machine learning on Google Cloud.",
+      "A third professional-level certification: building and running machine learning on Google Cloud.",
     icon: "award",
   },
   {
     date: "Now",
-    title: "Leading products from PRD to launch",
+    title: "Leading a data-privacy product",
     description:
-      "Taking products from requirements to launch with a small team and AI coding agents, using a repeatable, test-gated delivery process.",
+      "After taking Karmik and Saarthi to launch, now leading a DPDP compliance platform with a small team and AI coding agents, using a repeatable, test-gated delivery process.",
     icon: "rocket",
     current: true,
   },
 ];
 
 export const currentFocus = [
-  "AI-native delivery with coding agents",
+  "AI agents with role checks and confirmation",
   "Spec-driven development: PRD → prototype → plan",
-  "Human-in-the-loop AI features",
+  "Testing AI features with question sets",
   "Security reviews: RBAC, 2FA, audit trails",
 ];

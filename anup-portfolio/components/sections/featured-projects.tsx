@@ -19,8 +19,8 @@ export function FeaturedProjects() {
     <section id="projects" className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
       <SectionHeading
         eyebrow="Featured Projects"
-        title="Systems that carry production traffic"
-        description="AI platforms, multi-tenant SaaS, and healthcare systems — built end-to-end and shipped to real users."
+        title="Products I build and lead"
+        description="HR and payroll, AI sales, retail delivery and data privacy: what each product does, and the numbers behind it."
       />
 
       <div className="space-y-8">

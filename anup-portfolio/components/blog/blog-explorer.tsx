@@ -41,7 +41,7 @@ function FeaturedPost({ post }: { post: PostMeta }) {
             <Badge variant={categoryBadgeVariant(post.category)}>
               {post.category}
             </Badge>
-            <Badge variant="outline">{post.featured ? "Featured" : "Latest"}</Badge>
+            <Badge variant="outline">Featured</Badge>
           </div>
           <h2 className="mt-4 text-2xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-primary sm:text-3xl">
             {post.title}
@@ -87,14 +87,15 @@ export function BlogExplorer({ posts }: { posts: PostMeta[] }) {
       );
   }, [posts, query, category]);
 
-  // Posts arrive newest-first, so find() picks the newest pinned post.
+  // Posts arrive Engineering-first, newest-first inside each group, so this is
+  // the first pinned post, or the newest Engineering post if none is pinned.
   const featured = posts.find((p) => p.featured) ?? posts[0];
   const rest = posts.filter((p) => p !== featured);
   const gridPosts = isFiltering ? filtered : rest;
 
   return (
     <div>
-      {/* Featured hero — the newest post */}
+      {/* Featured hero */}
       {!isFiltering && featured ? <FeaturedPost post={featured} /> : null}
 
       {/* Category chips + search */}

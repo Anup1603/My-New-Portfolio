@@ -16,7 +16,7 @@ All content lives in typed data files and MDX — no component changes needed:
 
 | What | Where |
 |---|---|
-| Name, roles, email, socials, GitHub username, availability | `data/site.ts` |
+| Name, roles, email, socials, availability | `data/site.ts` |
 | Hero stats & floating badges | `data/site.ts` |
 | Journey timeline & current focus | `data/timeline.ts` |
 | Work experience & impact metrics | `data/experience.ts` |
@@ -56,7 +56,7 @@ Replace a placeholder entry in `data/testimonials.ts` (remove its `placeholder: 
 
 - `public/images/profile.svg` → add `public/images/profile.jpg` and update `profileImage` in `data/site.ts`
 - `public/resume.pdf` → replace with the real resume (all "Download Resume" buttons point here)
-- Social URLs (`#`) and `githubUsername` in `data/site.ts`
+- Social URLs (`#`) in `data/site.ts`
 - Certification `verifyUrl` (`#`) in `data/certifications.ts` → real Credly links
 - Project `links` (`#`) in `data/projects.ts`
 - `url` in `data/site.ts` → production domain (used by sitemap, robots, OpenGraph)

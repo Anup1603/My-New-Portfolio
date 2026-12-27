@@ -32,7 +32,8 @@ export const metadata: Metadata = {
   },
   description: site.summary,
   keywords: [
-    "AI-Native Software Engineer",
+    "Full-Stack Software Engineer",
+    "AI Applications",
     "Full-Stack Engineer",
     "Claude Code",
     "AI Coding Agents",

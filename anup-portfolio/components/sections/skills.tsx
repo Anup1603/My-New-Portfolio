@@ -18,8 +18,11 @@ import {
   SiDart,
   SiDocker,
   SiExpress,
+  SiFastapi,
+  SiFirebase,
   SiFlutter,
   SiGit,
+  SiGithubactions,
   SiGooglecloud,
   SiGooglegemini,
   SiJavascript,
@@ -37,6 +40,7 @@ import {
   SiPostgresql,
   SiPostman,
   SiPrisma,
+  SiPython,
   SiReact,
   SiRedis,
   SiRedux,
@@ -66,6 +70,7 @@ const categoryIcons: Record<CategoryIcon, LucideIcon> = {
 const techIcons: Record<string, IconType> = {
   typescript: SiTypescript,
   javascript: SiJavascript,
+  python: SiPython,
   dart: SiDart,
   cpp: SiCplusplus,
   react: SiReact,
@@ -77,9 +82,11 @@ const techIcons: Record<string, IconType> = {
   nestjs: SiNestjs,
   node: SiNodedotjs,
   express: SiExpress,
+  fastapi: SiFastapi,
   postgresql: SiPostgresql,
   mysql: SiMysql,
   mongodb: SiMongodb,
+  firestore: SiFirebase,
   prisma: SiPrisma,
   redis: SiRedis,
   gcloud: SiGooglecloud,
@@ -92,6 +99,7 @@ const techIcons: Record<string, IconType> = {
   gemini: SiGooglegemini,
   claude: SiClaude,
   git: SiGit,
+  githubactions: SiGithubactions,
   linux: SiLinux,
   openrouter: SiOpenrouter,
   vitest: SiVitest,
@@ -103,7 +111,7 @@ export function Skills() {
     <section id="skills" className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
       <SectionHeading
         eyebrow="Skills"
-        title="An AI-native, full-stack toolkit"
+        title="A full-stack and AI toolkit"
         description="How I build: AI coding agents and spec-driven delivery on top of a typed, tested, cloud-native stack."
       />
 

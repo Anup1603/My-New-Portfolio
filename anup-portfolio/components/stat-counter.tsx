@@ -24,7 +24,9 @@ export function StatCounter({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [display, setDisplay] = useState(0);
+  // Starts at the real value so the server-rendered HTML never shows 0; the
+  // count-up from 0 only runs once the counter scrolls into view.
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     if (!inView) return;

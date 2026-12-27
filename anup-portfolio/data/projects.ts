@@ -7,6 +7,8 @@ export interface ProjectLinks {
   demo?: string;
   github?: string;
   caseStudy?: string;
+  /** Related post on this site, e.g. "/blog/<slug>". */
+  blog?: string;
 }
 
 export interface Project {
@@ -36,20 +38,21 @@ export const projects: Project[] = [
   {
     slug: "karmik-hrms",
     title: "Karmik — HRMS for Indian Companies",
-    tagline: "Payroll, onboarding and exits, from PRD to launch.",
+    tagline: "Payroll, onboarding and exits in one system.",
     description:
-      "A full HRMS for Indian companies, live at AnoCloud and its partner companies. I designed a 53-screen prototype for 4 roles (Founder, HR, Manager, Employee), architected the system and led 3 engineers and AI coding agents through launch.",
+      "A full HRMS for Indian companies, live and used by AnoCloud and its partner companies. I took over an existing project and restructured its codebase, designed a 75-screen prototype for 4 roles (Founder, HR, Manager, Employee), and took it to launch with 3 junior engineers and AI coding agents.",
     stack: ["NestJS", "Next.js", "Prisma", "PostgreSQL", "GCP"],
     highlights: [
-      "Two-step payroll (HR prepares, Founder approves) processes 500 employees in under 30 seconds, turning a 3–5 day Excel task into a same-day review",
-      "Self-service joining links: new joiners finish onboarding in about 30 minutes instead of days of paper forms",
+      "Two-step payroll (HR prepares, Founder approves) prepares 500 employees in under 30 seconds, built to turn a 3–5 day Excel task into a same-day review",
+      "Self-service joining links: about 30 minutes online instead of days of paper forms",
       "Checklist-driven exits with final pay held until clearance and relieving letters generated automatically",
-      "Security reviews covering role-based access, 2FA and masked ID/bank data; salaries visible only by role level",
+      "Security reviews covering role-based access, 2FA and masked ID/bank data; 170+ issues found and fixed",
     ],
     metrics: [
       { value: "500 in <30s", label: "payroll run" },
-      { value: "798", label: "tests passing at launch" },
-      { value: "53", label: "prototype screens" },
+      { value: "890+", label: "automated tests, up from 36" },
+      { value: "75", label: "prototype screens" },
+      { value: "170+", label: "issues fixed" },
     ],
     links: {},
     featured: true,
@@ -61,20 +64,23 @@ export const projects: Project[] = [
   {
     slug: "saarthi-sales-outreach",
     title: "Saarthi — AI-Assisted Sales Outreach",
-    tagline: "AI drafts the message. A human approves it.",
+    tagline: "AI drafts and suggests. A person decides.",
     description:
-      "A sales outreach platform built around a 6-step daily routine for reps, leads and admins. AI drafts messages in 3 angles with brand-voice checks, and every message is approved by a person before it goes out.",
-    stack: ["NestJS", "Next.js", "Prisma", "PostgreSQL", "Groq"],
+      "A sales outreach platform built around a 6-step daily routine for reps, leads and admins, live and used by AnoCloud and its partner companies. I re-architected the first version and designed Ask Saarthi, its AI agent. AI drafts messages in 3 angles with brand-voice checks, and a person sends every one.",
+    stack: ["NestJS", "Next.js", "Prisma", "PostgreSQL", "Claude API", "GCP"],
     highlights: [
+      "Ask Saarthi: an AI agent with 27 tools, by text or voice, that respects each user's role and changes records only after confirmation",
+      "Tested with 367 questions, 264 of them adversarial, with no data leaks",
       "Warm-up gate (visit, like, comment) unlocks a connection request only after real engagement",
       "AI message drafting in 3 angles with brand-voice checks and human-in-the-loop approval",
       "Follow-up reminders at 3, 7 and 15 days",
-      "2FA, RBAC, rate limits and an audit trail for DPDP Act compliance",
+      "2FA, RBAC, rate limits and an audit trail",
     ],
     metrics: [
-      { value: "700+", label: "tests (~75% coverage)" },
-      { value: "18", label: "prototype screens" },
-      { value: "62", label: "issues fixed pre-launch" },
+      { value: "950+", label: "automated tests, up from 167" },
+      { value: "27", label: "AI agent tools" },
+      { value: "57", label: "prototype screens" },
+      { value: "80+", label: "issues fixed" },
     ],
     links: {},
     featured: true,
@@ -89,7 +95,7 @@ export const projects: Project[] = [
     tagline: "POS receipts in, home deliveries out.",
     description:
       "A home delivery platform for a retail chain client. Store POS sales sync every 20 minutes, customers book delivery against their receipts, and the business gets daily SAP stock snapshots and KPI dashboards.",
-    stack: ["NestJS", "Next.js", "Flutter", "PostgreSQL", "AWS"],
+    stack: ["NestJS", "Next.js", "PostgreSQL", "AWS"],
     highlights: [
       "Built the POS sync service with checkpoint/resume and selective repair, syncing every 20 minutes",
       "Set up the NestJS backend, AWS S3 storage and admin web; linked POS receipts to delivery bookings",
@@ -100,12 +106,36 @@ export const projects: Project[] = [
       { value: "3.6M+", label: "receipts synced" },
       { value: "20 min", label: "sync interval" },
     ],
-    links: {},
+    links: { blog: "/blog/pos-sync-checkpoints-selective-repair" },
     featured: true,
     professional: true,
     images: [],
     gradient: "from-cyan-400/40 via-sky-500/30 to-indigo-500/30",
     monogram: "RD",
+  },
+  {
+    slug: "dpdp-compliance-platform",
+    title: "DPDP Compliance Platform",
+    tagline: "India's data-privacy law as a guided check.",
+    description:
+      "AnoCloud's commercial product that checks businesses against India's Digital Personal Data Protection (DPDP) Act. I lead its development.",
+    stack: ["Python", "FastAPI", "Next.js", "Firestore"],
+    highlights: [
+      "Led the re-mapping of all 67 legal duties in the Act; the 18 core questions now cover 26 general duties, up from 9",
+      "Automated tests up from about 900 to 2,500+",
+      "Redesigned the customer journey, reviewer portal and PDF report",
+    ],
+    metrics: [
+      { value: "67", label: "legal duties mapped" },
+      { value: "26", label: "general duties covered, up from 9" },
+      { value: "2,500+", label: "automated tests" },
+    ],
+    links: { blog: "/blog/dpdp-rules-may-2027-engineering-checklist" },
+    featured: true,
+    professional: true,
+    images: [],
+    gradient: "from-sky-500/40 via-indigo-500/30 to-violet-500/30",
+    monogram: "DP",
   },
   {
     slug: "ai-linkedin-content-assistant",
@@ -115,13 +145,12 @@ export const projects: Project[] = [
       "Full-stack AI content platform to generate, edit, schedule, and publish LinkedIn content from a centralized knowledge base, with a provider-agnostic AI abstraction layer (Registry Pattern) integrating multiple LLM providers.",
     stack: ["NestJS", "Next.js", "Prisma", "PostgreSQL", "Gemini AI", "Docker"],
     highlights: [
-      "Cut content-drafting time by ~70% with knowledge-base-driven generation",
+      "Drafts posts from one central knowledge base",
       "Provider-agnostic AI layer (Gemini, with OpenAI/Claude support) — new-provider integration went from days to hours",
       "TipTap rich-text editor, drag-and-drop media, visual image/carousel designer, FullCalendar scheduling dashboard",
       "Dockerized services, scalable REST APIs, Swagger documentation",
     ],
     metrics: [
-      { value: "~70%", label: "drafting time saved" },
       { value: "Hours", label: "to add an LLM provider" },
     ],
     links: {},
@@ -144,12 +173,12 @@ export const projects: Project[] = [
     stack: ["NestJS", "Prisma", "PostgreSQL", "WebSockets", "Docker", "GCP"],
     highlights: [
       "Tenant data isolation enforced at the service and data layers",
-      "GST-compliant PDF invoice generation",
+      "GST invoices generated as PDFs",
       "Real-time updates over WebSockets",
       "Used by 10+ companies",
     ],
     metrics: [{ value: "10+", label: "companies using it" }],
-    links: {},
+    links: { blog: "/blog/multi-tenant-saas-lessons" },
     featured: false,
     professional: true,
     image: "/images/projects/multi-tenant-invoice-platform/shot-1.svg",

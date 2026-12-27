@@ -8,9 +8,9 @@ coverImage: "/images/blog/multi-tenant-saas-lessons/cover.jpg"
 readingTime: "6 min read"
 ---
 
-When we signed the first client onto the invoice generation platform I was building at Anocloud, multi-tenancy was a bullet point on an architecture slide. Ten-plus client companies later, it is the thing I think about before every schema change, every cache key, and every background job. Nothing sharpens your respect for tenant isolation like knowing that one sloppy query could show one company's invoices to another company's accountant.
+When we signed the first client onto the invoice generation platform I was building at AnoCloud, multi-tenancy was a bullet point on an architecture slide. Ten-plus client companies later, it is the thing I think about before every schema change, every cache key, and every background job. Nothing sharpens your respect for tenant isolation like knowing that one sloppy query could show one company's invoices to another company's accountant.
 
-This is an honest write-up of what we chose, how we enforced it, and the mistakes that taught me the most. The stack is NestJS, Prisma, and PostgreSQL, with GST-compliant PDF generation and real-time WebSocket updates layered on top. Every one of those layers, it turned out, is a tenancy concern.
+This is an honest write-up of what we chose, how we enforced it, and the mistakes that taught me the most. The stack is NestJS, Prisma, and PostgreSQL, with GST invoice PDFs and real-time WebSocket updates layered on top. Every one of those layers, it turned out, is a tenancy concern.
 
 ## Shared Schema or Schema-per-Tenant
 
@@ -72,7 +72,7 @@ Third, background jobs. PDF generation and email dispatch run in workers, outsid
 
 ## PDFs, WebSockets, and Onboarding Friction
 
-GST-compliant invoicing made tenancy concrete in ways I did not expect. Each company has its own GSTIN, its own invoice number series that must be sequential and gap-free, and its own place-of-supply logic. Sequence generation has to be atomic per tenant, or two concurrent invoices grab the same number. WebSocket updates have the same shape: rooms are named per tenant, and the gateway authenticates a socket before it joins a room, because joining a room is an authorization decision dressed up as string concatenation.
+GST invoicing made tenancy concrete in ways I did not expect. Each company has its own GSTIN, its own invoice number series that must be sequential and gap-free, and its own place-of-supply logic. Sequence generation has to be atomic per tenant, or two concurrent invoices grab the same number. WebSocket updates have the same shape: rooms are named per tenant, and the gateway authenticates a socket before it joins a room, because joining a room is an authorization decision dressed up as string concatenation.
 
 Onboarding taught the softer lessons. The first three clients were onboarded through hand-edited seed scripts, and every one of them surfaced a new assumption baked into our data model — invoice prefixes, financial year boundaries, rounding conventions. By the fifth client we had a scripted provisioning flow and an onboarding checklist, and onboarding time dropped from days to hours. Build the provisioning flow early; it pays for itself by the third client.
 

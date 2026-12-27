@@ -15,7 +15,7 @@ export default function ProjectsPage() {
           Projects
         </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-          Everything I’ve shipped
+          Projects I’ve worked on
         </h1>
         <p className="mt-4 text-muted-foreground">
           Filter by technology or search across the stack — from AI content

@@ -54,7 +54,7 @@ export default function OpengraphImage() {
             color: "#A1A1AA",
           }}
         >
-          {site.title} · PRD → Launch · 4× Google Cloud Certified
+          {site.title} · 4× Google Cloud Certified
         </div>
         <div
           style={{

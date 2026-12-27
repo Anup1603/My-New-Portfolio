@@ -9,7 +9,12 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const posts = getAllPosts();
+  // Engineering posts lead the page; newest-first order is kept inside each group.
+  const all = getAllPosts();
+  const posts = [
+    ...all.filter((p) => p.category === "Engineering"),
+    ...all.filter((p) => p.category !== "Engineering"),
+  ];
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">

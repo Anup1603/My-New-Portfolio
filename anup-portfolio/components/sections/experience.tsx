@@ -20,7 +20,7 @@ export function ExperienceSection() {
         <SectionHeading
           eyebrow="Experience"
           title="Products shipped, measured"
-          description="From PRD to launch, with a small team and AI coding agents. These are the numbers from production."
+          description="Products built with a small team and AI coding agents, and the numbers behind them."
         />
 
         {experience.map((job) => (

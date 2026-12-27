@@ -8,7 +8,7 @@ coverImage: "/images/blog/pos-sync-checkpoints-selective-repair/cover.jpg"
 readingTime: "5 min read"
 ---
 
-One of the first big systems I built at Anocloud was the POS sync service for a retail chain's home delivery platform. Every **20 minutes** it pulls store sales from the point-of-sale system into our database, so customers can book a home delivery against their receipt. It now holds **3.6M+ receipts**.
+One of the first big systems I built at AnoCloud was the POS sync service for a retail chain's home delivery platform. Every **20 minutes** it pulls store sales from the point-of-sale system into our database, so customers can book a home delivery against their receipt. It now holds **3.6M+ receipts**.
 
 The interesting part isn't the volume. It's that a job running 72 times a day will meet every failure mode you can imagine, usually at the worst possible moment. Three ideas kept it boring: **checkpoints**, **resume**, and **selective repair**.
 

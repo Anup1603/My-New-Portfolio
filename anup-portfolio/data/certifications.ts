@@ -11,7 +11,7 @@ export const certifications: Certification[] = [
   {
     title: "Professional Cloud Architect",
     issuer: "Google Cloud Certified",
-    year: "2026",
+    year: "2025",
     level: "Professional",
     verifyUrl:
       "https://www.credly.com/badges/5ca22ea4-7764-4a86-a9b2-15255b3d6eca",

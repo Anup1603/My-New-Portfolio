@@ -55,7 +55,8 @@ function RoleRotator() {
   }, []);
 
   return (
-    <span className="relative inline-flex h-[1.6em] overflow-hidden align-bottom">
+    // Scales down on narrow phones so the full job title fits on one line.
+    <span className="relative inline-flex h-[1.6em] overflow-hidden align-bottom max-sm:text-[min(1.125rem,3.7vw)]">
       <AnimatePresence mode="wait">
         <motion.span
           key={index}

@@ -29,7 +29,7 @@ The block between the `---` lines. All fields required except `sources`.
 |---|---|
 | `title` | Page heading and card title. |
 | `slug` | Lowercase-hyphens. **Must equal the filename** (`<slug>.mdx`), or the post 404s. |
-| `date` | `YYYY-MM-DD`. Newest post is featured and sorted first. |
+| `date` | `YYYY-MM-DD`. Engineering posts are listed first, newest first; the newest Engineering post is featured. |
 | `category` | **Exactly one of**: `Tech News`, `Startups`, `Engineering`, `Data Visualization`. |
 | `excerpt` | 1–2 sentences for cards, search, and social previews. |
 | `coverImage` | 1200×630. Local file preferred (see Images). |

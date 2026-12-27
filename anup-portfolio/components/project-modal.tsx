@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -237,6 +238,15 @@ export function ProjectModal({
                   <SiGithub className="size-3.5" aria-hidden />
                   GitHub
                 </a>
+              ) : null}
+              {project.links.blog ? (
+                <Link
+                  href={project.links.blog}
+                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                >
+                  Read blog post
+                  <ArrowUpRight className="size-3.5" aria-hidden />
+                </Link>
               ) : null}
               {project.links.caseStudy ? (
                 <a

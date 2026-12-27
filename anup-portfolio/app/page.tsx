@@ -6,7 +6,6 @@ import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { Skills } from "@/components/sections/skills";
 import { Journey } from "@/components/sections/journey";
 import { Certifications } from "@/components/sections/certifications";
-import { GithubActivity } from "@/components/sections/github-activity";
 import { Testimonials } from "@/components/sections/testimonials";
 import { ContactCta } from "@/components/sections/contact-cta";
 
@@ -25,7 +24,6 @@ export default function HomePage() {
       <Skills />
       <Journey />
       <Certifications />
-      <GithubActivity />
       <Testimonials />
       <ContactCta />
     </>
